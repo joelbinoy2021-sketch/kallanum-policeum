@@ -21,14 +21,14 @@ interface Tilt3DProps {
 }
 
 /**
- * Interactive cursor-responsive 3D tilt container with spring physics,
- * real-time specular glare spotlight, and true Z-depth preservation.
+ * Interactive cursor-responsive 3D tilt container with spring physics
+ * and a Liquid Glass specular glare sheen following the pointer.
  */
 export const Tilt3D: React.FC<Tilt3DProps> = ({
   children,
   className = '',
   intensity = 12,
-  glareOpacity = 0.22,
+  glareOpacity = 0.24,
   disabled = false,
   onClick,
   asButton = false,
@@ -52,7 +52,7 @@ export const Tilt3D: React.FC<Tilt3DProps> = ({
   const glareY = useTransform(smoothY, [0, 1], ['0%', '100%']);
   const glareAlpha = useTransform(smoothHover, [0, 1], [0, glareOpacity]);
 
-  const glareBg = useMotionTemplate`radial-gradient(circle 240px at ${glareX} ${glareY}, rgba(255, 236, 179, ${glareAlpha}), transparent 75%)`;
+  const glareBg = useMotionTemplate`radial-gradient(circle 250px at ${glareX} ${glareY}, rgba(255, 255, 255, ${glareAlpha}), rgba(253, 230, 138, ${glareAlpha}) 35%, transparent 72%)`;
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (disabled || e.pointerType === 'touch') return;
@@ -79,7 +79,9 @@ export const Tilt3D: React.FC<Tilt3DProps> = ({
           type="button"
           disabled={buttonDisabled}
           onClick={onClick}
-          onPointerMove={handlePointerMove as unknown as React.PointerEventHandler<HTMLButtonElement>}
+          onPointerMove={
+            handlePointerMove as unknown as React.PointerEventHandler<HTMLButtonElement>
+          }
           onPointerLeave={handlePointerLeave}
           whileHover={!disabled && !buttonDisabled ? { scale: scaleOnHover } : undefined}
           whileTap={!disabled && !buttonDisabled ? { scale: 0.975 } : undefined}

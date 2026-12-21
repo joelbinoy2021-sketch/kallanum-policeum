@@ -29,14 +29,14 @@ export const LeaderboardScreen: React.FC<LeaderboardScreenProps> = ({
   const winner = roomState.leaderboard[0];
 
   return (
-    <div className="relative z-10 max-w-4xl mx-auto px-4 py-8 sm:py-12 space-y-6">
-      {/* 3D Winner Trophy Spotlight */}
+    <div className="relative z-10 max-w-4xl mx-auto px-4 py-8 sm:py-12 space-y-7">
+      {/* Open Floating Winner Trophy Spotlight */}
       {winner && (
-        <Tilt3D intensity={10} glareOpacity={0.28} scaleOnHover={1.015}>
+        <Tilt3D intensity={10} glareOpacity={0.3} scaleOnHover={1.015}>
           <motion.div
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="glass-panel gold-glow rounded-3xl p-8 text-center border-2 border-amber-400/55 space-y-3 preserve-3d"
+            className="liquid-glass gold-glow rounded-3xl p-8 text-center border-2 !border-amber-300/55 space-y-3 preserve-3d"
           >
             <div className="z-pop-lg w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-amber-200 via-amber-400 to-amber-600 flex items-center justify-center text-slate-950 shadow-2xl">
               <Trophy className="w-9 h-9" />
@@ -44,7 +44,7 @@ export const LeaderboardScreen: React.FC<LeaderboardScreenProps> = ({
             <div className="z-pop-sm text-xs font-bold uppercase tracking-[0.2em] text-amber-300">
               Grand Champion • {roomState.totalRounds} Rounds
             </div>
-            <h1 className="z-pop-md font-display text-3xl sm:text-4xl font-extrabold text-white">
+            <h1 className="z-pop-md font-display title-gold-gradient text-3xl sm:text-5xl font-extrabold">
               {winner.playerName}
             </h1>
             <div className="z-pop-sm text-2xl font-black text-amber-300 tabular-nums">
@@ -55,7 +55,7 @@ export const LeaderboardScreen: React.FC<LeaderboardScreenProps> = ({
       )}
 
       {/* Full Rankings */}
-      <div className="glass-panel rounded-3xl p-6 space-y-4">
+      <div className="liquid-glass rounded-3xl p-6 space-y-4">
         <h2 className="font-bold text-lg text-white flex items-center gap-2">
           <Crown className="w-5 h-5 text-amber-300" />
           <span>Final Leaderboard</span>
@@ -74,14 +74,14 @@ export const LeaderboardScreen: React.FC<LeaderboardScreenProps> = ({
               >
                 <Tilt3D
                   intensity={6}
-                  glareOpacity={0.14}
+                  glareOpacity={0.18}
                   scaleOnHover={1.012}
                   className={`flex items-center justify-between gap-4 p-4 rounded-2xl border ${
                     isWinner
-                      ? 'bg-amber-500/15 border-amber-400/50'
+                      ? 'liquid-glass-card !border-amber-300/55 bg-amber-400/10'
                       : isMe
-                        ? 'bg-indigo-500/15 border-indigo-400/40'
-                        : 'chit-surface border-white/10'
+                        ? 'liquid-glass-card !border-indigo-300/50 bg-indigo-500/15'
+                        : 'liquid-glass-card'
                   }`}
                 >
                   <div className="flex items-center gap-3.5 min-w-0">
@@ -90,10 +90,10 @@ export const LeaderboardScreen: React.FC<LeaderboardScreenProps> = ({
                         entry.rank === 1
                           ? 'bg-amber-400 text-slate-950'
                           : entry.rank === 2
-                            ? 'bg-slate-300 text-slate-950'
+                            ? 'bg-slate-200 text-slate-950'
                             : entry.rank === 3
                               ? 'bg-amber-700 text-amber-100'
-                              : 'bg-white/10 text-slate-300'
+                              : 'bg-white/15 text-slate-200'
                       }`}
                     >
                       #{entry.rank}
@@ -102,12 +102,12 @@ export const LeaderboardScreen: React.FC<LeaderboardScreenProps> = ({
                       <div className="font-bold text-white truncate">
                         {entry.playerName}
                         {isMe && (
-                          <span className="ml-2 text-[10px] px-2 py-0.5 rounded-full bg-indigo-500/30 text-indigo-200">
+                          <span className="ml-2 text-[10px] px-2 py-0.5 rounded-full bg-indigo-500/35 text-indigo-100 border border-indigo-300/30">
                             YOU
                           </span>
                         )}
                       </div>
-                      <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-400 mt-0.5">
+                      <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-300/80 mt-0.5">
                         <span className="inline-flex items-center gap-1">
                           <ShieldCheck className="w-3.5 h-3.5 text-blue-300" />
                           Police catches: {entry.winsAsPolice}
@@ -124,7 +124,7 @@ export const LeaderboardScreen: React.FC<LeaderboardScreenProps> = ({
                     <div className="text-xl font-black text-amber-300 tabular-nums">
                       {entry.totalScore}
                     </div>
-                    <div className="text-[10px] uppercase tracking-wider text-slate-400">
+                    <div className="text-[10px] uppercase tracking-wider text-slate-300/70">
                       Points
                     </div>
                   </div>
@@ -135,7 +135,7 @@ export const LeaderboardScreen: React.FC<LeaderboardScreenProps> = ({
         </div>
       </div>
 
-      {/* 3D Action Buttons */}
+      {/* Action Buttons */}
       <div className="flex flex-col sm:flex-row gap-3 justify-center">
         {(!isMultiplayer || isHost) && (
           <button
@@ -149,7 +149,7 @@ export const LeaderboardScreen: React.FC<LeaderboardScreenProps> = ({
 
         <button
           onClick={onReturnHome}
-          className="px-7 py-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-sm flex items-center justify-center gap-2 transition"
+          className="liquid-glass-pill px-7 py-4 rounded-2xl text-white font-bold text-sm flex items-center justify-center gap-2 hover:bg-white/15 transition"
         >
           <Home className="w-4 h-4" />
           <span>Return to Home</span>

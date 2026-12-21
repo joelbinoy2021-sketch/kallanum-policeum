@@ -76,15 +76,15 @@ export const GameplayScreen: React.FC<GameplayScreenProps> = ({
 
   return (
     <div className="relative z-10 max-w-6xl mx-auto px-4 py-6 pb-28 sm:py-8 sm:pb-24 space-y-5">
-      {/* Top 3D Status & Timer HUD */}
-      <div className="glass-panel rounded-3xl p-4 sm:p-5 space-y-3">
+      {/* Open Floating Header + Liquid Glass Timer */}
+      <div className="space-y-3">
         <div className="flex items-center justify-between gap-4">
           <div className="space-y-1 min-w-0">
             <div className="text-xs font-bold uppercase tracking-wider text-amber-300">
               Round {roomState.currentRound} / {roomState.totalRounds}
               {roomState.roomCode !== 'SOLO' && ` • Room ${roomState.roomCode}`}
             </div>
-            <div className="flex items-center gap-2 text-white font-bold text-sm sm:text-lg">
+            <div className="flex items-center gap-2 text-white font-bold text-sm sm:text-xl">
               <Crown className="w-5 h-5 text-amber-400 shrink-0" />
               <span className="truncate">
                 King {kingPlayer?.name ?? ''}:{' '}
@@ -94,10 +94,10 @@ export const GameplayScreen: React.FC<GameplayScreenProps> = ({
           </div>
 
           <div
-            className={`flex items-center gap-2 px-4 py-2 rounded-2xl border font-mono font-extrabold text-lg sm:text-xl shrink-0 shadow-inner ${
+            className={`liquid-glass-pill flex items-center gap-2 px-4 py-2.5 rounded-2xl font-mono font-extrabold text-lg sm:text-xl shrink-0 ${
               secondsLeft <= 7
-                ? 'bg-rose-500/20 border-rose-400/60 text-rose-200 animate-pulse'
-                : 'bg-slate-950/80 border-amber-400/35 text-amber-300'
+                ? '!border-rose-400/60 !bg-rose-500/20 text-rose-200 animate-pulse'
+                : '!border-amber-300/40 text-amber-300'
             }`}
           >
             <Clock className="w-5 h-5" />
@@ -105,7 +105,7 @@ export const GameplayScreen: React.FC<GameplayScreenProps> = ({
           </div>
         </div>
 
-        <div className="h-2 rounded-full bg-white/10 overflow-hidden p-0.5">
+        <div className="h-2 rounded-full bg-white/10 overflow-hidden p-0.5 backdrop-blur-sm">
           <motion.div
             className={`h-full rounded-full ${
               secondsLeft <= 7
@@ -118,13 +118,13 @@ export const GameplayScreen: React.FC<GameplayScreenProps> = ({
         </div>
       </div>
 
-      {/* 3D Role Card + Objective Strip */}
+      {/* Liquid Glass Role Card + Objective Strip */}
       <div className="grid md:grid-cols-12 gap-4 items-stretch">
         <div className="md:col-span-4">
           <Tilt3D
             intensity={12}
-            glareOpacity={0.22}
-            className="glass-panel rounded-2xl p-4 flex items-center gap-3.5 border border-amber-400/25 h-full preserve-3d"
+            glareOpacity={0.24}
+            className="liquid-glass-card rounded-2xl p-4 flex items-center gap-3.5 !border-amber-300/30 h-full preserve-3d"
           >
             <div className="z-pop-md drop-shadow-[0_10px_14px_rgba(0,0,0,0.6)] shrink-0">
               <CharacterArt
@@ -133,7 +133,7 @@ export const GameplayScreen: React.FC<GameplayScreenProps> = ({
               />
             </div>
             <div className="z-pop-sm min-w-0">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-slate-300/80 flex items-center gap-1">
                 <EyeOff className="w-3 h-3 text-amber-300" />
                 <span>Your Secret Role</span>
               </div>
@@ -147,20 +147,20 @@ export const GameplayScreen: React.FC<GameplayScreenProps> = ({
           </Tilt3D>
         </div>
 
-        <div className="md:col-span-8 glass-panel rounded-2xl p-4 flex items-center justify-between gap-4">
+        <div className="md:col-span-8 liquid-glass rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4">
           {roomState.canGuess ? (
-            <div className="space-y-0.5">
+            <div className="space-y-1">
               <div className="flex items-center gap-2 text-blue-300 font-extrabold text-sm sm:text-base">
                 <ShieldAlert className="w-5 h-5 shrink-0" />
-                <span>You are the Police! Hover &amp; tap a suspect card</span>
+                <span>You are the Police! Tap a suspect card below</span>
               </div>
-              <p className="text-xs text-slate-300">
+              <p className="text-xs sm:text-sm text-slate-300">
                 Pick who you think is the Thief (excluding the King and yourself), then
                 confirm your accusation.
               </p>
             </div>
           ) : (
-            <div className="space-y-0.5">
+            <div className="space-y-1">
               <div className="flex items-center gap-2 text-amber-300 font-bold text-sm sm:text-base">
                 <ShieldAlert className="w-5 h-5 shrink-0 animate-pulse" />
                 <span>
@@ -169,7 +169,7 @@ export const GameplayScreen: React.FC<GameplayScreenProps> = ({
                     : 'The Police is inspecting the court...'}
                 </span>
               </div>
-              <p className="text-xs text-slate-300">
+              <p className="text-xs sm:text-sm text-slate-300">
                 {roomState.myCharacterId === 'thief'
                   ? 'If the Police picks wrong or runs out of time, you win their points.'
                   : 'Waiting for the Police to make an accusation.'}
@@ -179,7 +179,7 @@ export const GameplayScreen: React.FC<GameplayScreenProps> = ({
         </div>
       </div>
 
-      {/* 3D Suspect Cards Grid */}
+      {/* Suspect Cards Grid */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
         {roomState.players.map((player) => {
           const isMe = player.id === myPlayerId;
@@ -206,7 +206,7 @@ export const GameplayScreen: React.FC<GameplayScreenProps> = ({
         })}
       </div>
 
-      {/* Floating 3D Confirm Bar */}
+      {/* Floating Liquid Glass Confirm Bar */}
       <AnimatePresence>
         {roomState.canGuess && selectedPlayer && (
           <motion.div
@@ -215,9 +215,9 @@ export const GameplayScreen: React.FC<GameplayScreenProps> = ({
             exit={{ y: 80, opacity: 0 }}
             className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2rem)] max-w-lg"
           >
-            <div className="glass-panel rounded-2xl p-3.5 border border-amber-400/55 shadow-2xl flex items-center justify-between gap-3">
+            <div className="liquid-glass rounded-2xl p-3.5 !border-amber-300/50 shadow-2xl flex items-center justify-between gap-3">
               <div className="min-w-0">
-                <div className="text-[11px] uppercase tracking-wider text-slate-400 font-bold">
+                <div className="text-[11px] uppercase tracking-wider text-slate-300 font-bold">
                   Selected Suspect
                 </div>
                 <div className="text-sm sm:text-base font-extrabold text-white truncate">

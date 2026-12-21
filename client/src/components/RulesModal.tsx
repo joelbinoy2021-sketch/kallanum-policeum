@@ -28,7 +28,7 @@ export const RulesModal: React.FC<RulesModalProps> = ({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-md p-4"
           onClick={onClose}
         >
           <motion.div
@@ -36,33 +36,33 @@ export const RulesModal: React.FC<RulesModalProps> = ({
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.94, opacity: 0, y: 16 }}
             onClick={(e) => e.stopPropagation()}
-            className="glass-panel w-full max-w-3xl max-h-[88vh] rounded-3xl overflow-hidden flex flex-col"
+            className="liquid-glass w-full max-w-3xl max-h-[88vh] rounded-3xl overflow-hidden flex flex-col"
           >
-            <div className="flex items-center justify-between px-6 py-4 border-b border-white/10">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-white/15">
               <div>
                 <h2 className="font-display text-xl font-bold text-amber-300">
                   Kallanum Police-um Guide
                 </h2>
-                <p className="text-xs text-slate-400 font-malayalam">
+                <p className="text-xs text-slate-300/80 font-malayalam">
                   കള്ളനും പോലീസും — കളി നിയമങ്ങൾ
                 </p>
               </div>
               <button
                 onClick={onClose}
-                className="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300"
+                className="p-2 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 transition"
                 aria-label="Close guide"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="flex gap-2 px-6 pt-4 border-b border-white/10">
+            <div className="flex gap-2 px-6 pt-4 border-b border-white/15">
               <button
                 onClick={() => setTab('howto')}
                 className={`px-4 py-2 text-sm font-semibold rounded-t-xl border-b-2 transition ${
                   tab === 'howto'
                     ? 'border-amber-400 text-amber-300 bg-amber-400/10'
-                    : 'border-transparent text-slate-400 hover:text-white'
+                    : 'border-transparent text-slate-300 hover:text-white'
                 }`}
               >
                 How to Play
@@ -72,10 +72,10 @@ export const RulesModal: React.FC<RulesModalProps> = ({
                 className={`px-4 py-2 text-sm font-semibold rounded-t-xl border-b-2 transition ${
                   tab === 'rules'
                     ? 'border-amber-400 text-amber-300 bg-amber-400/10'
-                    : 'border-transparent text-slate-400 hover:text-white'
+                    : 'border-transparent text-slate-300 hover:text-white'
                 }`}
               >
-                Characters & Scoring Rules
+                Characters &amp; Scoring Rules
               </button>
             </div>
 
@@ -83,42 +83,42 @@ export const RulesModal: React.FC<RulesModalProps> = ({
               {tab === 'howto' ? (
                 <div className="space-y-4">
                   <div className="grid sm:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+                    <div className="p-4 rounded-2xl liquid-glass-card space-y-2">
                       <div className="flex items-center gap-2 text-amber-300 font-bold">
                         <Crown className="w-5 h-5" />
-                        <span>1. Secret Chits & King Reveal</span>
+                        <span>1. Secret Chits &amp; King Reveal</span>
                       </div>
-                      <p className="text-sm text-slate-300">
+                      <p className="text-sm text-slate-200/90">
                         Every round, each player receives a secret character chit. Only you can see
                         your role. The <strong>King (Raja)</strong> is revealed first!
                       </p>
                     </div>
-                    <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+                    <div className="p-4 rounded-2xl liquid-glass-card space-y-2">
                       <div className="flex items-center gap-2 text-blue-300 font-bold">
                         <ShieldAlert className="w-5 h-5" />
                         <span>2. King Commands the Police</span>
                       </div>
-                      <p className="text-sm text-slate-300">
+                      <p className="text-sm text-slate-200/90">
                         The King orders the <strong>Police</strong> to catch the hidden{' '}
                         <strong>Thief (Kallan)</strong> before the countdown timer runs out.
                       </p>
                     </div>
-                    <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+                    <div className="p-4 rounded-2xl liquid-glass-card space-y-2">
                       <div className="flex items-center gap-2 text-rose-300 font-bold">
                         <Clock className="w-5 h-5" />
                         <span>3. Guess Before Time Expires</span>
                       </div>
-                      <p className="text-sm text-slate-300">
+                      <p className="text-sm text-slate-200/90">
                         The Police inspects the remaining players (excluding the King and
                         themselves) and accuses one suspect before the 30s timer hits zero.
                       </p>
                     </div>
-                    <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+                    <div className="p-4 rounded-2xl liquid-glass-card space-y-2">
                       <div className="flex items-center gap-2 text-emerald-300 font-bold">
                         <Coins className="w-5 h-5" />
                         <span>4. High-Stakes Police vs Thief</span>
                       </div>
-                      <p className="text-sm text-slate-300">
+                      <p className="text-sm text-slate-200/90">
                         Catch the Thief and everyone keeps their character points. Miss—or run out
                         of time—and the <strong>Police gets 0</strong> while the{' '}
                         <strong>Thief steals the Police&apos;s 200 points!</strong>
@@ -126,7 +126,7 @@ export const RulesModal: React.FC<RulesModalProps> = ({
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-400/30 text-sm text-amber-100">
+                  <div className="p-4 rounded-2xl bg-amber-400/10 border border-amber-300/35 text-sm text-amber-100">
                     <strong>Tip for Larger Groups:</strong> With 7 to 12 players, additional royal
                     court roles (Commander, Royal Advisor, Guard, Archer, Messenger, Spy)
                     automatically join the deck!
@@ -138,7 +138,7 @@ export const RulesModal: React.FC<RulesModalProps> = ({
                     <h3 className="text-sm font-bold uppercase tracking-wider text-amber-300 mb-3">
                       Traditional Scoring Rule
                     </h3>
-                    <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-400/25 text-sm text-slate-200 space-y-1.5">
+                    <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-400/30 text-sm text-slate-100 space-y-1.5">
                       <p className="flex items-center gap-2">
                         <Skull className="w-4 h-4 text-rose-400 shrink-0" />
                         <span>
@@ -160,24 +160,24 @@ export const RulesModal: React.FC<RulesModalProps> = ({
                   </div>
 
                   <div>
-                    <h3 className="text-sm font-bold uppercase tracking-wider text-slate-300 mb-3">
+                    <h3 className="text-sm font-bold uppercase tracking-wider text-slate-200 mb-3">
                       Core 6 Characters
                     </h3>
                     <div className="grid sm:grid-cols-2 gap-3">
                       {CORE_CHARACTERS.map((c) => (
                         <div
                           key={c.id}
-                          className="flex items-center gap-3 p-3 rounded-2xl bg-white/5 border border-white/10"
+                          className="flex items-center gap-3 p-3 rounded-2xl liquid-glass-card"
                         >
                           <CharacterArt characterId={c.id} className="w-14 h-14 shrink-0" />
                           <div className="min-w-0">
                             <div className="flex items-center gap-2">
                               <span className="font-bold text-white">{c.name}</span>
-                              <span className="text-xs px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 font-bold">
+                              <span className="text-xs px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 font-bold">
                                 {c.defaultPoints} pts
                               </span>
                             </div>
-                            <div className="text-xs text-slate-400 font-malayalam">
+                            <div className="text-xs text-slate-300/80 font-malayalam">
                               {c.malayalamName}
                             </div>
                             <p className="text-xs text-slate-300 mt-0.5">{c.description}</p>
@@ -188,14 +188,14 @@ export const RulesModal: React.FC<RulesModalProps> = ({
                   </div>
 
                   <div>
-                    <h3 className="text-sm font-bold uppercase tracking-wider text-slate-300 mb-3">
+                    <h3 className="text-sm font-bold uppercase tracking-wider text-slate-200 mb-3">
                       Expansion Characters (7–12 Players)
                     </h3>
                     <div className="grid sm:grid-cols-2 gap-3">
                       {EXTRA_CHARACTERS.map((c) => (
                         <div
                           key={c.id}
-                          className="flex items-center gap-3 p-3 rounded-2xl bg-white/5 border border-white/10"
+                          className="flex items-center gap-3 p-3 rounded-2xl liquid-glass-card"
                         >
                           <CharacterArt characterId={c.id} className="w-12 h-12 shrink-0" />
                           <div className="min-w-0">

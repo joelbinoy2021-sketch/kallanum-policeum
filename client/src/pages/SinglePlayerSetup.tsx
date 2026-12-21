@@ -64,38 +64,41 @@ export const SinglePlayerSetup: React.FC<SinglePlayerSetupProps> = ({
   };
 
   return (
-    <div className="relative z-10 max-w-3xl mx-auto px-4 py-8">
-      <button
-        onClick={onBack}
-        className="flex items-center gap-2 text-sm text-slate-300 hover:text-white mb-5 transition"
-      >
-        <ArrowLeft className="w-4 h-4" />
-        <span>Back</span>
-      </button>
+    <div className="relative z-10 max-w-3xl mx-auto px-4 py-8 sm:py-10 space-y-6">
+      {/* Open Floating Header */}
+      <div className="flex items-center justify-between gap-4">
+        <div className="flex items-center gap-3.5">
+          <div className="w-12 h-12 rounded-2xl liquid-glass-card flex items-center justify-center text-amber-300">
+            <Bot className="w-6 h-6" />
+          </div>
+          <div>
+            <h1 className="font-display title-gold-gradient text-2xl sm:text-3xl font-extrabold">
+              Solo Match Setup
+            </h1>
+            <p className="text-xs sm:text-sm text-slate-300/80">
+              Fresh random roles dealt every round
+            </p>
+          </div>
+        </div>
 
-      <Tilt3D intensity={3.5} glareOpacity={0.1} scaleOnHover={1}>
+        <button
+          onClick={onBack}
+          className="liquid-glass-pill flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-200 hover:text-white hover:bg-white/15 transition"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          <span>Back</span>
+        </button>
+      </div>
+
+      <Tilt3D intensity={3} glareOpacity={0.12} scaleOnHover={1}>
         <motion.form
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           onSubmit={handleStart}
-          className="glass-panel rounded-3xl p-6 sm:p-8 space-y-6"
+          className="liquid-glass rounded-3xl p-6 sm:p-8 space-y-6"
         >
-          <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-indigo-500/20 border border-indigo-400/40 flex items-center justify-center text-amber-300 shadow-lg shadow-indigo-950/50">
-              <Bot className="w-6 h-6" />
-            </div>
-            <div>
-              <h1 className="font-display text-2xl font-bold text-white">
-                Solo Match Setup
-              </h1>
-              <p className="text-xs text-slate-400">
-                Every round deals fresh random roles across all players
-              </p>
-            </div>
-          </div>
-
-          <label className="block space-y-1.5">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-300">
+          <label className="block space-y-2">
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
               Your Name
             </span>
             <input
@@ -105,24 +108,24 @@ export const SinglePlayerSetup: React.FC<SinglePlayerSetupProps> = ({
               value={playerName}
               onChange={(e) => setPlayerName(e.target.value)}
               placeholder="Enter your name"
-              className="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-white/15 text-white font-semibold focus:outline-none focus:border-amber-400"
+              className="w-full px-4 py-3.5 rounded-2xl bg-black/35 border border-white/15 text-white font-semibold focus:outline-none focus:border-amber-300 transition"
             />
           </label>
 
-          <div className="space-y-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-300 block">
+          <div className="space-y-2.5">
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-300 block">
               Players ({playerCount} total)
             </span>
-            <div className="grid grid-cols-5 gap-2">
+            <div className="grid grid-cols-5 gap-2.5">
               {PLAYER_PRESETS.map((count) => (
                 <button
                   key={count}
                   type="button"
                   onClick={() => setPlayerCount(count)}
-                  className={`py-2.5 rounded-xl text-sm font-bold border transition ${
+                  className={`py-2.5 rounded-2xl text-sm font-extrabold border transition ${
                     playerCount === count
-                      ? 'bg-amber-400 text-slate-950 border-amber-300 shadow-md shadow-amber-500/20'
-                      : 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10'
+                      ? 'bg-amber-400 text-slate-950 border-amber-200 shadow-lg shadow-amber-500/25'
+                      : 'bg-white/5 border-white/15 text-slate-200 hover:bg-white/10'
                   }`}
                 >
                   {count}
@@ -133,7 +136,7 @@ export const SinglePlayerSetup: React.FC<SinglePlayerSetupProps> = ({
               {activeDeck.map((id) => (
                 <span
                   key={id}
-                  className="px-2 py-0.5 rounded-md bg-white/5 border border-white/[0.06] text-[11px] font-medium text-slate-300"
+                  className="px-2.5 py-0.5 rounded-lg bg-white/10 border border-white/10 text-[11px] font-medium text-slate-200"
                 >
                   {CHARACTER_MAP[id].name}
                 </span>
@@ -141,24 +144,24 @@ export const SinglePlayerSetup: React.FC<SinglePlayerSetupProps> = ({
             </div>
           </div>
 
-          <div className="space-y-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-300 block">
+          <div className="space-y-2.5">
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-300 block">
               AI Difficulty
             </span>
-            <div className="grid grid-cols-3 gap-2.5">
+            <div className="grid sm:grid-cols-3 gap-2.5">
               {DIFFICULTIES.map((d) => (
                 <button
                   key={d.id}
                   type="button"
                   onClick={() => setDifficulty(d.id)}
-                  className={`p-3 rounded-xl border text-left transition ${
+                  className={`p-3.5 rounded-2xl border text-left transition ${
                     difficulty === d.id
-                      ? 'border-amber-400 bg-amber-400/15 text-white shadow-md shadow-amber-500/15'
-                      : 'border-white/10 bg-white/5 text-slate-300 hover:bg-white/10'
+                      ? 'border-amber-300 bg-amber-400/20 text-white shadow-lg shadow-amber-500/15'
+                      : 'border-white/15 bg-white/5 text-slate-300 hover:bg-white/10'
                   }`}
                 >
                   <div className="font-bold text-sm">{d.label}</div>
-                  <div className="text-[11px] text-slate-400">{d.desc}</div>
+                  <div className="text-[11px] text-slate-300/80 mt-0.5">{d.desc}</div>
                 </button>
               ))}
             </div>
@@ -166,7 +169,7 @@ export const SinglePlayerSetup: React.FC<SinglePlayerSetupProps> = ({
 
           <div className="grid sm:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-slate-300 block">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-300 block">
                 Rounds
               </span>
               <div className="grid grid-cols-3 gap-2">
@@ -175,10 +178,10 @@ export const SinglePlayerSetup: React.FC<SinglePlayerSetupProps> = ({
                     key={r}
                     type="button"
                     onClick={() => setSettings({ ...settings, totalRounds: r })}
-                    className={`py-2.5 rounded-xl text-sm font-bold border transition ${
+                    className={`py-2.5 rounded-2xl text-sm font-bold border transition ${
                       settings.totalRounds === r
-                        ? 'bg-indigo-500 text-white border-indigo-400 shadow-md shadow-indigo-500/20'
-                        : 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10'
+                        ? 'bg-indigo-500 text-white border-indigo-300 shadow-lg shadow-indigo-500/25'
+                        : 'bg-white/5 border-white/15 text-slate-200 hover:bg-white/10'
                     }`}
                   >
                     {r} Rounds
@@ -188,7 +191,7 @@ export const SinglePlayerSetup: React.FC<SinglePlayerSetupProps> = ({
             </div>
 
             <div className="space-y-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-slate-300 block">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-300 block">
                 Guess Timer
               </span>
               <div className="grid grid-cols-3 gap-2">
@@ -197,10 +200,10 @@ export const SinglePlayerSetup: React.FC<SinglePlayerSetupProps> = ({
                     key={sec}
                     type="button"
                     onClick={() => setSettings({ ...settings, roundTimerSeconds: sec })}
-                    className={`py-2.5 rounded-xl text-sm font-bold border transition ${
+                    className={`py-2.5 rounded-2xl text-sm font-bold border transition ${
                       settings.roundTimerSeconds === sec
-                        ? 'bg-indigo-500 text-white border-indigo-400 shadow-md shadow-indigo-500/20'
-                        : 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10'
+                        ? 'bg-indigo-500 text-white border-indigo-300 shadow-lg shadow-indigo-500/25'
+                        : 'bg-white/5 border-white/15 text-slate-200 hover:bg-white/10'
                     }`}
                   >
                     {sec}s
@@ -210,11 +213,11 @@ export const SinglePlayerSetup: React.FC<SinglePlayerSetupProps> = ({
             </div>
           </div>
 
-          <div className="border-t border-white/10 pt-3">
+          <div className="border-t border-white/15 pt-3">
             <button
               type="button"
               onClick={() => setShowAdvanced((v) => !v)}
-              className="flex items-center justify-between w-full text-xs font-semibold text-slate-300 hover:text-amber-300 py-1 transition"
+              className="flex items-center justify-between w-full text-xs font-semibold text-slate-300 hover:text-amber-200 py-1 transition"
             >
               <span>Advanced: Custom Points &amp; Expansion Roles</span>
               {showAdvanced ? (
