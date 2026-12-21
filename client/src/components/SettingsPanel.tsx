@@ -65,7 +65,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
           <button
             type="button"
             onClick={resetDefaults}
-            className="flex items-center gap-1 text-xs text-slate-400 hover:text-amber-300 transition"
+            className="flex items-center gap-1 text-xs text-slate-300 hover:text-amber-300 transition"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             Reset Defaults
@@ -74,8 +74,8 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <label className="block p-3 rounded-xl bg-white/5 border border-white/10">
-          <span className="text-xs text-slate-300 font-semibold block mb-1.5">
+        <label className="block p-3.5 rounded-2xl bg-black/25 border border-white/15">
+          <span className="text-xs text-slate-200 font-semibold block mb-1.5">
             Number of Rounds ({settings.totalRounds})
           </span>
           <input
@@ -96,8 +96,8 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
           </div>
         </label>
 
-        <label className="block p-3 rounded-xl bg-white/5 border border-white/10">
-          <span className="text-xs text-slate-300 font-semibold block mb-1.5">
+        <label className="block p-3.5 rounded-2xl bg-black/25 border border-white/15">
+          <span className="text-xs text-slate-200 font-semibold block mb-1.5">
             Police Guess Timer ({settings.roundTimerSeconds}s)
           </span>
           <input
@@ -121,9 +121,9 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
       </div>
 
       {/* Extra characters selector */}
-      <div className="p-3 rounded-xl bg-white/5 border border-white/10 space-y-2">
+      <div className="p-3.5 rounded-2xl bg-black/25 border border-white/15 space-y-2">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold text-slate-300">
+          <span className="text-xs font-semibold text-slate-200">
             Expansion Characters (used when 7+ players join)
           </span>
           {typeof playerCount === 'number' && (
@@ -143,10 +143,10 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
                 type="button"
                 disabled={readOnly}
                 onClick={() => toggleExtra(char.id)}
-                className={`px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${
+                className={`px-2.5 py-1 rounded-xl text-xs font-semibold border transition ${
                   active
-                    ? 'bg-indigo-500/25 border-indigo-400/60 text-indigo-100'
-                    : 'bg-white/5 border-white/10 text-slate-400 hover:text-slate-200'
+                    ? 'bg-indigo-500/30 border-indigo-300/60 text-indigo-100'
+                    : 'bg-white/5 border-white/15 text-slate-300 hover:text-white'
                 } disabled:cursor-default`}
               >
                 {char.name} ({getCharacterPoints(char.id, settings)})
@@ -173,9 +173,9 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
             {ALL_CHARACTERS.map((char) => (
               <label
                 key={char.id}
-                className="flex flex-col gap-1 p-2 rounded-xl bg-white/5 border border-white/10"
+                className="flex flex-col gap-1 p-2.5 rounded-2xl bg-black/25 border border-white/15"
               >
-                <span className="text-[11px] font-semibold text-slate-300 truncate">
+                <span className="text-[11px] font-semibold text-slate-200 truncate">
                   {char.name}
                 </span>
                 <input
@@ -186,7 +186,7 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
                   disabled={readOnly}
                   value={getCharacterPoints(char.id, settings)}
                   onChange={(e) => updatePoint(char.id, e.target.value)}
-                  className="w-full px-2 py-1 rounded-lg bg-slate-950/70 border border-white/15 text-xs text-amber-300 font-bold focus:outline-none focus:border-amber-400 disabled:opacity-60"
+                  className="w-full px-2.5 py-1.5 rounded-xl bg-black/40 border border-white/15 text-xs text-amber-300 font-bold focus:outline-none focus:border-amber-300 disabled:opacity-60"
                 />
               </label>
             ))}

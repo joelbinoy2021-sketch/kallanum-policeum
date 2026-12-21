@@ -41,20 +41,20 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({
 
   return (
     <div className="relative z-10 max-w-6xl mx-auto px-4 py-6 sm:py-8 space-y-6">
-      {/* 3D Outcome Banner */}
-      <Tilt3D intensity={4} glareOpacity={0.14} scaleOnHover={1}>
+      {/* Open Liquid Glass Outcome Banner */}
+      <Tilt3D intensity={4} glareOpacity={0.16} scaleOnHover={1}>
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
-          className={`glass-panel rounded-3xl p-6 sm:p-8 border-2 ${
+          className={`liquid-glass rounded-3xl p-6 sm:p-8 border-2 ${
             result.policeSucceeded
-              ? 'border-emerald-400/50 bg-emerald-950/25'
-              : 'border-rose-400/50 bg-rose-950/25'
+              ? '!border-emerald-400/50 bg-emerald-950/20'
+              : '!border-rose-400/50 bg-rose-950/20'
           }`}
         >
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/10 text-amber-300">
+              <div className="liquid-glass-pill inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-amber-300">
                 <span>
                   Round {result.roundNumber} of {roomState.totalRounds} Result
                 </span>
@@ -107,7 +107,7 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({
                 )}
               </button>
             ) : (
-              <div className="px-4 py-3 rounded-2xl bg-white/5 border border-white/10 text-xs font-semibold text-slate-300">
+              <div className="liquid-glass-pill px-4 py-3 rounded-2xl text-xs font-semibold text-slate-200">
                 Waiting for host to continue...
               </div>
             )}
@@ -115,9 +115,9 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({
         </motion.div>
       </Tilt3D>
 
-      {/* Revealed 3D Character Cards */}
+      {/* Revealed Liquid Glass Character Cards */}
       <div>
-        <h2 className="text-sm font-bold uppercase tracking-wider text-slate-300 mb-3">
+        <h2 className="text-xs font-bold uppercase tracking-wider text-slate-300/80 mb-3">
           All Characters Revealed &amp; Points Awarded
         </h2>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -143,14 +143,14 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({
         </div>
       </div>
 
-      {/* Round Scoreboard Table */}
-      <div className="glass-panel rounded-3xl p-5 overflow-x-auto">
-        <h3 className="text-sm font-bold uppercase tracking-wider text-amber-300 mb-3">
+      {/* Liquid Glass Standings Table */}
+      <div className="liquid-glass rounded-3xl p-5 sm:p-6 overflow-x-auto">
+        <h3 className="text-xs font-bold uppercase tracking-wider text-amber-300 mb-3">
           Cumulative Standings
         </h3>
         <table className="w-full text-left text-sm">
           <thead>
-            <tr className="border-b border-white/10 text-xs uppercase text-slate-400">
+            <tr className="border-b border-white/15 text-xs uppercase text-slate-300/75">
               <th className="py-2 pr-3">Player</th>
               <th className="py-2 pr-3">Role This Round</th>
               <th className="py-2 pr-3 text-right">Round Pts</th>
@@ -161,16 +161,16 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({
             {[...result.outcomes]
               .sort((a, b) => b.totalScore - a.totalScore)
               .map((o) => (
-                <tr key={o.playerId} className="border-b border-white/5 last:border-0">
+                <tr key={o.playerId} className="border-b border-white/10 last:border-0">
                   <td className="py-2.5 pr-3 font-bold text-white">
                     {o.playerName}
                     {o.playerId === myPlayerId && (
-                      <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded bg-indigo-500/30 text-indigo-200">
+                      <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded bg-indigo-500/35 text-indigo-100 border border-indigo-300/30">
                         YOU
                       </span>
                     )}
                   </td>
-                  <td className="py-2.5 pr-3 text-slate-300">
+                  <td className="py-2.5 pr-3 text-slate-200">
                     {CHARACTER_MAP[o.characterId].name}
                   </td>
                   <td

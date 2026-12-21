@@ -40,8 +40,8 @@ export const CharacterReveal: React.FC<CharacterRevealProps> = ({
   const showContinueButton = !isMultiplayer || amIKing;
 
   return (
-    <div className="relative z-10 max-w-3xl mx-auto px-4 py-8 sm:py-10 flex flex-col items-center text-center space-y-6">
-      <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/12 border border-amber-400/35 text-amber-300 text-xs font-bold uppercase tracking-wider shadow-lg shadow-amber-500/10">
+    <div className="relative z-10 max-w-3xl mx-auto px-4 py-8 sm:py-12 flex flex-col items-center text-center space-y-6">
+      <div className="liquid-glass-pill inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-amber-300 text-xs font-bold uppercase tracking-wider">
         <Sparkles className="w-3.5 h-3.5" />
         <span>
           Round {roomState.currentRound} of {roomState.totalRounds} • Secret Chit Reveal
@@ -53,7 +53,7 @@ export const CharacterReveal: React.FC<CharacterRevealProps> = ({
         <motion.div
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
-          className="px-5 py-3 rounded-2xl glass-panel border border-amber-400/40 flex items-center gap-3 text-amber-100"
+          className="liquid-glass px-5 py-3 rounded-2xl border-amber-400/40 flex items-center gap-3 text-amber-100"
         >
           <Crown className="w-5 h-5 text-amber-300 shrink-0" />
           <span className="text-sm font-medium">
@@ -63,10 +63,10 @@ export const CharacterReveal: React.FC<CharacterRevealProps> = ({
         </motion.div>
       )}
 
-      {/* Interactive Cursor-Responsive 3D Flip Chit */}
+      {/* Interactive Cursor-Responsive Liquid Glass Flip Chit */}
       <Tilt3D
         intensity={15}
-        glareOpacity={0.28}
+        glareOpacity={0.32}
         scaleOnHover={1.03}
         className="w-72 sm:w-80 h-[400px] rounded-3xl"
       >
@@ -77,28 +77,28 @@ export const CharacterReveal: React.FC<CharacterRevealProps> = ({
             className="relative w-full h-full preserve-3d"
           >
             {/* Card Back */}
-            <div className="absolute inset-0 backface-hidden glass-panel rounded-3xl p-6 flex flex-col items-center justify-center border-2 border-amber-400/45 preserve-3d">
+            <div className="absolute inset-0 backface-hidden liquid-glass-card rounded-3xl p-6 flex flex-col items-center justify-center border-2 border-amber-300/45 preserve-3d">
               <div className="z-pop-md drop-shadow-[0_14px_20px_rgba(0,0,0,0.65)]">
                 <CharacterArt characterId="hidden" className="w-32 h-32 mb-4" />
               </div>
               <div className="z-pop-sm font-display text-xl font-bold text-amber-300">
                 Secret Chit
               </div>
-              <p className="z-pop-sm text-xs text-slate-400 mt-1">
+              <p className="z-pop-sm text-xs text-slate-300 mt-1">
                 Unfolding your royal role...
               </p>
             </div>
 
             {/* Card Front */}
             <div
-              className="absolute inset-0 backface-hidden rotate-y-180 chit-surface rounded-3xl p-6 flex flex-col items-center justify-between border-2 preserve-3d"
+              className="absolute inset-0 backface-hidden rotate-y-180 liquid-glass-card rounded-3xl p-6 flex flex-col items-center justify-between border-2 preserve-3d"
               style={{ borderColor: myChar?.color || '#F59E0B' }}
             >
               <div className="z-pop-sm w-full flex items-center justify-between text-xs font-bold uppercase tracking-wider">
-                <span className="px-2.5 py-1 rounded-full bg-white/10 text-slate-200 border border-white/10">
+                <span className="px-2.5 py-1 rounded-full bg-white/10 text-slate-100 border border-white/15">
                   Private
                 </span>
-                <span className="px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30">
+                <span className="px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/35">
                   {points} pts
                 </span>
               </div>
@@ -116,12 +116,12 @@ export const CharacterReveal: React.FC<CharacterRevealProps> = ({
                 <div className="z-pop-sm font-malayalam text-sm font-bold text-amber-300">
                   {myChar?.malayalamName}
                 </div>
-                <p className="z-pop-sm text-xs text-slate-300 mt-2 leading-relaxed">
+                <p className="z-pop-sm text-xs text-slate-200/85 mt-2 leading-relaxed">
                   {myChar?.description}
                 </p>
               </div>
 
-              <div className="z-pop-sm w-full text-[11px] text-slate-400 border-t border-white/10 pt-2">
+              <div className="z-pop-sm w-full text-[11px] text-slate-300 border-t border-white/15 pt-2.5">
                 {roomState.myCharacterId === 'thief'
                   ? 'Blend in! Don’t let the Police spot you.'
                   : roomState.myCharacterId === 'police'
@@ -146,7 +146,7 @@ export const CharacterReveal: React.FC<CharacterRevealProps> = ({
           <ArrowRight className="w-4 h-4" />
         </motion.button>
       ) : (
-        <p className="text-xs text-slate-400">
+        <p className="text-xs text-slate-300/80">
           Round begins automatically in a moment...
         </p>
       )}

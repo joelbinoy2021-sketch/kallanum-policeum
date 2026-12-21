@@ -41,36 +41,36 @@ export const CharacterCard: React.FC<CharacterCardProps> = ({
       buttonDisabled={!isTargetable}
       disabled={false}
       intensity={isTargetable ? 14 : 9}
-      glareOpacity={isTargetable ? 0.28 : 0.16}
+      glareOpacity={isTargetable ? 0.3 : 0.18}
       scaleOnHover={isTargetable ? 1.035 : 1.015}
       onClick={isTargetable ? onSelect : undefined}
-      className={`chit-surface rounded-2xl border transition-colors overflow-hidden ${
-        compact ? 'p-3' : 'p-4'
+      className={`liquid-glass-card rounded-3xl transition-all overflow-hidden ${
+        compact ? 'p-3.5' : 'p-4 sm:p-5'
       } ${
         isSelected
-          ? 'border-amber-400 ring-2 ring-amber-400/75 shadow-2xl shadow-amber-500/25'
+          ? '!border-amber-300 ring-2 ring-amber-400/80 shadow-[0_0_32px_rgba(251,191,36,0.3)]'
           : isKing
-            ? 'border-amber-400/55 bg-gradient-to-b from-amber-950/50 to-slate-950/90'
+            ? '!border-amber-400/55 bg-gradient-to-b from-amber-500/15 to-transparent'
             : isTargetable
-              ? 'border-white/20 hover:border-amber-400/70 cursor-pointer'
-              : 'border-white/[0.1] cursor-default'
+              ? 'hover:!border-amber-300/75 cursor-pointer'
+              : 'cursor-default'
       }`}
     >
       {/* Top badges */}
-      <div className="flex items-center justify-between gap-2 mb-2 min-h-[22px] z-pop-sm">
+      <div className="flex items-center justify-between gap-2 mb-2.5 min-h-[22px] z-pop-sm">
         <div className="flex items-center gap-1.5 flex-wrap">
           {isMe && (
-            <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-indigo-500/35 text-indigo-100 border border-indigo-400/45">
+            <span className="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-indigo-500/35 text-indigo-100 border border-indigo-300/40">
               You
             </span>
           )}
           {isKing && (
-            <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-amber-500/25 text-amber-200 border border-amber-400/55">
+            <span className="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-amber-400/25 text-amber-200 border border-amber-300/50">
               King
             </span>
           )}
           {wasGuessed && (
-            <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-rose-500/30 text-rose-200 border border-rose-400/55">
+            <span className="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-rose-500/30 text-rose-100 border border-rose-300/50">
               Accused
             </span>
           )}
@@ -113,7 +113,7 @@ export const CharacterCard: React.FC<CharacterCardProps> = ({
             )}
           </div>
         ) : (
-          <div className="z-pop-sm mt-1.5 text-xs font-medium text-slate-400">
+          <div className="z-pop-sm mt-1.5 text-xs font-medium text-slate-300/80">
             {isSelected ? (
               <span className="text-amber-300 font-bold">Selected Suspect</span>
             ) : isTargetable ? (
@@ -126,10 +126,10 @@ export const CharacterCard: React.FC<CharacterCardProps> = ({
 
         {typeof pointsDelta === 'number' && (
           <div
-            className={`z-pop-md mt-2 px-2.5 py-0.5 rounded-full text-xs font-bold ${
+            className={`z-pop-md mt-2.5 px-3 py-0.5 rounded-full text-xs font-bold ${
               pointsDelta > 0
-                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/35'
-                : 'bg-rose-500/20 text-rose-300 border border-rose-400/35'
+                ? 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/40'
+                : 'bg-rose-500/20 text-rose-200 border border-rose-400/40'
             }`}
           >
             {pointsDelta > 0 ? `+${pointsDelta} pts` : '0 pts'}
